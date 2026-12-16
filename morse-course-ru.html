@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORSE ACADEMY — Русская азбука Морзе</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:#101a20;color:#eaf0ed;
+    font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+    text-align:center;padding:35px 15px;
+    background:linear-gradient(135deg,#142c28,#1c3c35);
+    border-bottom:2px solid #d5a84c;
+}
+header h1{color:#f4c76b;font-size:30px}
+header p{color:#b9c9c1;margin-top:10px}
+.home-button{margin-top:18px;background:#344a50;color:#fff}
+.home-button:hover{background:#49636b}
+main{max-width:1050px;margin:25px auto;padding:0 15px}
+.panel{
+    background:#19272e;border:1px solid #30434a;
+    border-radius:15px;padding:20px;margin-bottom:20px;
+}
+h2{color:#f4c76b;margin-bottom:15px}
+h3{margin-bottom:10px;color:#e9c879}
+.progress-bg{
+    background:#34444a;height:12px;border-radius:20px;
+    overflow:hidden;margin:12px 0;
+}
+.progress-fill{
+    background:#d5a84c;height:100%;width:0%;
+    transition:width .3s;
+}
+.days{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+    gap:12px;
+}
+.day{
+    background:#20343b;border:1px solid #40545a;
+    padding:15px;border-radius:12px;cursor:pointer;
+    transition:.2s;text-align:left;color:#eaf0ed;
+}
+.day:hover:not(:disabled){
+    transform:translateY(-4px) scale(1.02);
+    border-color:#e4b958;
+    box-shadow:0 8px 20px #d5a84c22;
+}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.day strong{display:block;color:#f4c76b;font-size:17px;margin-bottom:7px}
+.day small{color:#bdc9c6}
+.day.done{border-color:#65bd88}
+.day.done strong{color:#82dba0}
+.symbols{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
+    gap:10px;margin:15px 0;
+}
+.symbol{
+    background:#243840;border:1px solid #43585d;
+    border-radius:10px;padding:14px;text-align:center;
+    transition:.2s;
+}
+.symbol:hover{
+    transform:translateY(-4px) scale(1.04);
+    border-color:#e5b957;box-shadow:0 7px 18px #d5a84c22;
+}
+.symbol b{display:block;font-size:25px;color:#f4c76b;margin-bottom:8px}
+.symbol span{font-size:20px;letter-spacing:3px;color:#fff}
+button{
+    background:#d5a84c;color:#17221e;border:0;
+    border-radius:9px;padding:12px 18px;
+    font-weight:bold;cursor:pointer;margin:5px;
+    transition:.2s;
+}
+button:hover{background:#f2ca70;transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.secondary{background:#344a50;color:#fff}
+.secondary:hover{background:#49636b}
+#lesson{display:none}
+#quiz{display:none}
+.question{
+    background:#20343b;padding:20px;border-radius:12px;
+    margin:15px 0;border:1px solid #40545a;
+}
+.morse{
+    font-size:34px;letter-spacing:7px;color:#f4c76b;
+    text-align:center;padding:20px;
+}
+input{
+    width:100%;padding:14px;background:#101a20;
+    color:white;border:1px solid #60777c;
+    border-radius:8px;font-size:18px;margin:10px 0;
+    text-transform:uppercase;
+}
+.feedback{margin:12px 0;font-weight:bold;min-height:24px}
+.good{color:#7fe0a0}
+.bad{color:#ff8585}
+.muted{color:#aabbb8;line-height:1.6}
+footer{text-align:center;color:#71847f;padding:25px}
+@media(max-width:500px){
+    header h1{font-size:24px}
+    .morse{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📡 MORSE ACADEMY</h1>
+    <p>Русская азбука Морзе · 10 уроков и итоговый экзамен</p>
+    <button class="home-button" onclick="window.location.href='index.html'">← На главную</button>
+</header>
+
+<main>
+<section class="panel">
+    <h2>Твой прогресс</h2>
+    <div id="progressText">Пройдено: 0 из 11 заданий</div>
+    <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+    <p class="muted">Выбирай любой урок в любом порядке. Прогресс сохраняется отдельно для этого курса.</p>
+</section>
+
+<section class="panel" id="menu">
+    <h2>Программа обучения</h2>
+    <div class="days" id="days"></div>
+</section>
+
+<section class="panel" id="lesson">
+    <h2 id="lessonTitle"></h2>
+    <p class="muted" id="lessonDescription"></p>
+    <h3 id="newSymbolsTitle" style="margin-top:20px">Новые символы</h3>
+    <div class="symbols" id="newSymbols"></div>
+    <h3 id="oldSymbolsTitle">Повторение старых символов</h3>
+    <div class="symbols" id="oldSymbols"></div>
+    <button onclick="startQuiz()">Начать упражнения →</button>
+    <button class="secondary" onclick="backToMenu()">К программе</button>
+</section>
+
+<section class="panel" id="quiz">
+    <h2 id="quizTitle">Упражнения</h2>
+    <p class="muted" id="quizInfo"></p>
+    <div class="question">
+        <p id="questionNumber">Вопрос 1</p>
+        <div class="morse" id="questionMorse"></div>
+        <p class="muted" id="questionInstruction" style="text-align:center">Введи ответ</p>
+        <input id="answer" maxlength="120" autocomplete="off" placeholder="Введи ответ">
+        <button id="answerButton" onclick="checkAnswer()">Ответить</button>
+        <button class="secondary" id="skipButton" onclick="skipQuestion()">Пропустить</button>
+        <div class="feedback" id="feedback"></div>
+    </div>
+    <button class="secondary" onclick="backToMenu()">Выйти из упражнения</button>
+</section>
+</main>
+
+<footer>MORSE ACADEMY • Учись каждый день</footer>
+
+<script>
+const morse = {
+ "А":".-", "Б":"-...", "В":".--", "Г":"--.", "Д":"-..", "Е":".", "Ё":".",
+ "Ж":"...-", "З":"--..", "И":"..", "Й":".---", "К":"-.-", "Л":".-..", "М":"--", "Н":"-.",
+ "О":"---", "П":".--.", "Р":".-.", "С":"...", "Т":"-", "У":"..-", "Ф":"..-.",
+ "Х":"....", "Ц":"-.-.", "Ч":"---.", "Ш":"----", "Щ":"--.-", "Ъ":"--.--", "Ы":"-.--",
+ "Ь":"-..-", "Э":"..-..", "Ю":"..--", "Я":".-.-"
+};
+
+const lessons = [
+ {name:"День 1",title:"Первые буквы",desc:"Изучаем А, Б и В.",symbols:"АБВ"},
+ {name:"День 2",title:"Продолжаем алфавит",desc:"Добавляем Г, Д и Е.",symbols:"ГДЕ"},
+ {name:"День 3",title:"Ж, З и Ё",desc:"Знакомимся с Ж и З. Буква Ё передаётся так же, как Е.",symbols:"ЁЖЗ"},
+ {name:"День 4",title:"Новые сигналы",desc:"Изучаем И, Й и К.",symbols:"ИЙК"},
+ {name:"День 5",title:"Середина алфавита",desc:"Добавляем Л, М и Н.",symbols:"ЛМН"},
+ {name:"День 6",title:"Следующая группа",desc:"Изучаем О, П и Р.",symbols:"ОПР"},
+ {name:"День 7",title:"Продолжаем",desc:"Добавляем С, Т, У и Ф.",symbols:"СТУФ"},
+ {name:"День 8",title:"Шипящие буквы",desc:"Изучаем Х, Ц, Ч, Ш и Щ.",symbols:"ХЦЧШЩ"},
+ {name:"День 9",title:"Особые буквы",desc:"Разбираем Ъ, Ы, Ь и Э.",symbols:"ЪЫЬЭ"},
+ {name:"День 10",title:"Последние буквы",desc:"Изучаем Ю и Я. Весь русский алфавит теперь знаком.",symbols:"ЮЯ"}
+];
+
+// Слова для упражнений. В каждом задании используются уже представленные в программе буквы.
+const wordBank = [
+ ["БАБА","ДА","АБА"],
+ ["ВЕДА","БЕДА","ДЕД","ЕДА","ДЕВА"],
+ ["ЖАЖДА","ЗАЕЗД","ЕЖЕ","ГАЗ"],
+ ["КИНО","КИЖИ","ЙОД","ИДЕЯ","КЕДЫ"],
+ ["МАЛ","МЕЛ","ЛИМОН","МИНА","МАНЕЖ"],
+ ["МИР","РОМА","ПАРА","РОД","ПАРОМ"],
+ ["СТУЛ","ФУРА","ТРУД","ФОРТ","УТРО"],
+ ["ЧАСЫ","ЩУКА","ШУМ","ХОР","ЧАЩА"],
+ ["МЫШЬ","ЭТАЖ","СЪЕЗД","ТЬМА","СЫР"],
+ ["ЮЛА","ЯМА","ЮРА","ЯРКО","МОРЗЕ"]
+];
+const sentenceTasks = {
+ 7:[
+   {text:"ХОРОШИЙ ЧАС",mode:"decode"},
+   {text:"СУП И БОРЩ",mode:"encode"}
+ ],
+ 8:[
+   {text:"МЫ ЕДЕМ",mode:"decode"},
+   {text:"СЪЕШЬ ЩУКУ",mode:"encode"}
+ ],
+ 9:[
+   {text:"ЮРА УЧИТ МОРЗЕ",mode:"decode"},
+   {text:"Я ЗНАЮ ЭТОТ КОД",mode:"encode"}
+ ]
+};
+
+const finalExamSentences = [
+ "ПРИВЕТ МИР",
+ "АЗБУКА МОРЗЕ",
+ "Я УЧУ АЗБУКУ МОРЗЕ",
+ "ШИФР ЭТО ИНТЕРЕСНО",
+ "ЮРА И ЯНА ЧИТАЮТ",
+ "ЩУКА ПЛЫВЕТ В РЕКЕ",
+ "СЪЕШЬ ЕЩЕ ЭТИХ ЩУК",
+ "МЯГКИЙ ЗНАК Ь",
+ "ТВЕРДЫЙ ЗНАК Ъ",
+ "ЁЖ ИДЕТ В ЛЕС"
+];
+
+
+let completed = JSON.parse(localStorage.getItem("morseRuCompleted") || "[]");
+let currentDay = 0;
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let waiting = false;
+let timer = null;
+
+function save(){ localStorage.setItem("morseRuCompleted",JSON.stringify(completed)); }
+function renderProgress(){
+ document.getElementById("progressText").textContent="Пройдено: "+completed.length+" из 11 заданий";
+ document.getElementById("progress").style.width=(completed.length/11*100)+"%";
+}
+function renderDays(){
+ const container=document.getElementById("days"); container.innerHTML="";
+ lessons.forEach((lesson,i)=>{
+  const unlocked=true;
+  const done=completed.includes(i);
+  const button=document.createElement("button");
+  button.className="day"+(done?" done":""); button.disabled=!unlocked;
+  button.innerHTML="<strong>"+lesson.name+(done?" ✓":"")+"</strong><small>"+lesson.title+"</small><br><small>"+lesson.symbols.split("").join(" · ")+"</small>";
+  button.onclick=()=>openLesson(i); container.appendChild(button);
+ });
+ const examUnlocked=true;
+ const examDone=completed.includes(10);
+ const examButton=document.createElement("button");
+ examButton.className="day"+(examDone?" done":"");
+ examButton.disabled=!examUnlocked;
+ examButton.innerHTML="<strong>День 11"+(examDone?" ✓":"")+"</strong><small>Итоговый экзамен</small><br><small>10 предложений</small>";
+ examButton.onclick=()=>openLesson(10);
+ container.appendChild(examButton);
+ renderProgress();
+}
+function show(id){
+ ["menu","lesson","quiz"].forEach(x=>document.getElementById(x).style.display="none");
+ document.getElementById(id).style.display="block";
+}
+function makeSymbol(symbol){return '<div class="symbol"><b>'+symbol+'</b><span>'+morse[symbol]+'</span></div>';}
+function openLesson(index){
+ currentDay=index;
+ const isFinalExam=index===10;
+ const lesson=isFinalExam?null:lessons[index];
+ const newTitle=document.getElementById("newSymbolsTitle");
+ const oldTitle=document.getElementById("oldSymbolsTitle");
+ const newSymbols=document.getElementById("newSymbols");
+ const oldSymbols=document.getElementById("oldSymbols");
+ if(isFinalExam){
+  document.getElementById("lessonTitle").textContent="День 11 — Итоговый экзамен";
+  document.getElementById("lessonDescription").textContent="Тебя ждут 10 английских предложений, записанных азбукой Морзе. Расшифруй каждое. Для сдачи нужно правильно ответить минимум на 9 из 10.";
+  newTitle.style.display="none"; oldTitle.style.display="none";
+  newSymbols.style.display="none"; oldSymbols.style.display="none";
+  document.querySelector("#lesson button").textContent="Начать итоговый экзамен →";
+ }else{
+  const previous=lessons.slice(0,index).map(x=>x.symbols).join("");
+  document.getElementById("lessonTitle").textContent=lesson.name+" — "+lesson.title;
+  document.getElementById("lessonDescription").textContent=lesson.desc;
+  newTitle.style.display=""; oldTitle.style.display="";
+  newSymbols.style.display="grid"; oldSymbols.style.display="grid";
+  newSymbols.innerHTML=lesson.symbols.split("").map(makeSymbol).join("");
+  oldSymbols.innerHTML=previous?previous.split("").map(makeSymbol).join(""):"<p class='muted'>Пока нечего повторять. Это твой первый урок!</p>";
+  document.querySelector("#lesson button").textContent="Начать упражнения →";
+ }
+ show("lesson");
+}
+function backToMenu(){if(timer){clearTimeout(timer);timer=null;} waiting=false;show("menu");renderDays();}
+function shuffle(array){return array.sort(()=>Math.random()-.5);}
+function encode(text){return text.toUpperCase().split(" ").map(word=>word.split("").map(ch=>morse[ch]).join(" ")).join(" / ");}
+function normalizeMorse(value){return value.trim().replace(/[·•]/g,".").replace(/[—–]/g,"-").replace(/\s*\/\s*/g," / ").replace(/\s+/g," ");}
+function addQuestion(kind,prompt,display,instruction,answer){questions.push({kind,prompt,display,instruction,answer});}
+function startQuiz(){
+ if(timer){clearTimeout(timer);timer=null;}
+ if(currentDay===10){
+  questions=[];
+  finalExamSentences.forEach(sentence=>addQuestion("final-exam","Расшифруй предложение",encode(sentence),"Введи русское предложение, сохранив пробелы.",sentence));
+ }else{
+ const all=lessons.slice(0,currentDay+1).map(x=>x.symbols).join("");
+ const fresh=lessons[currentDay].symbols;
+ const old=all.split("").filter(x=>!fresh.includes(x));
+ questions=[];
+ // Новые символы обязательно проверяются в обоих направлениях.
+ fresh.split("").forEach(ch=>addQuestion("decode","Определи символ",morse[ch],"Какую букву или цифру передаёт этот сигнал?",ch));
+ fresh.split("").slice(0,Math.min(3,fresh.length)).forEach(ch=>addQuestion("encode","Запиши сигнал Морзе",ch,"Введи код точками и тире (например: .-)",morse[ch]));
+ if(old.length){shuffle(old.slice()).slice(0,Math.min(5,old.length)).forEach(ch=>addQuestion("decode","Повторение",morse[ch],"Какую букву или цифру передаёт этот сигнал?",ch));}
+ // Слова начинаются со второго дня. Используются только пройденные буквы.
+ if(currentDay>=1){
+  const available=all;
+  const candidates=wordBank.flat().filter(w=>w.split("").every(ch=>available.includes(ch) || ch==="Ё" && available.includes("Е")));
+  const chosen=shuffle(candidates.slice()).slice(0,Math.min(3,candidates.length));
+  chosen.forEach((word,i)=>{
+   if(i%2===0)addQuestion("word-decode","Расшифруй слово",encode(word),"Введи русское слово",word);
+   else addQuestion("word-encode","Запиши слово азбукой Морзе",word,"Введи код букв через пробел",encode(word));
+  });
+ }
+ // Начиная с 8-го дня — ровно два задания с предложениями за урок.
+ const sentences=sentenceTasks[currentDay];
+ if(sentences){
+  sentences.forEach(task=>{
+   if(task.mode==="decode") addQuestion("sentence-decode","Расшифруй предложение",encode(task.text),"Введи предложение русскими буквами. Пробелы между словами сохрани.",task.text);
+   else addQuestion("sentence-encode","Передай предложение азбукой Морзе",task.text,"Введи код: буквы разделяй пробелами, слова — символом /",encode(task.text));
+  });
+ }
+ }
+ questions=shuffle(questions);
+ questionIndex=0;score=0;waiting=false;show("quiz");
+ document.getElementById("quizTitle").textContent=currentDay===10?"День 11 — итоговый экзамен":lessons[currentDay].name+" — упражнения";
+ document.getElementById("quizInfo").textContent=currentDay===10?"Итоговая проверка: 10 предложений. Для сдачи нужно не менее 9 правильных ответов.":"Здесь есть распознавание букв, слова и предложения.";
+ document.querySelector(".question").innerHTML='<p id="questionNumber"></p><h3 id="questionPrompt" style="text-align:center"></h3><div class="morse" id="questionMorse"></div><p class="muted" id="questionInstruction" style="text-align:center"></p><input id="answer" maxlength="160" autocomplete="off" placeholder="Введи ответ"><button id="answerButton" onclick="checkAnswer()">Ответить</button><button class="secondary" id="skipButton" onclick="skipQuestion()">Пропустить</button><div class="feedback" id="feedback"></div>';
+ document.querySelector("#quiz > button").textContent="Выйти из упражнения";
+ nextQuestion();
+}
+function nextQuestion(){
+ if(questionIndex>=questions.length){finishQuiz();return;}
+ waiting=false;
+ const q=questions[questionIndex];
+ document.getElementById("questionNumber").textContent="Задание "+(questionIndex+1)+" из "+questions.length;
+ document.getElementById("questionPrompt").textContent=q.prompt;
+ document.getElementById("questionMorse").textContent=q.display;
+ document.getElementById("questionInstruction").textContent=q.instruction;
+ const input=document.getElementById("answer");input.value="";
+ input.placeholder=q.kind.includes("encode")?"Точки и тире":"Введи ответ";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("answerButton").disabled=false;
+ input.focus();
+}
+function answersMatch(q,value){
+ if(q.kind==="encode"||q.kind==="word-encode"||q.kind==="sentence-encode")return normalizeMorse(value)===normalizeMorse(q.answer);
+ return value.trim().toUpperCase().replace(/\s+/g," ")===q.answer;
+}
+function checkAnswer(){
+ if(waiting)return;
+ const input=document.getElementById("answer");const value=input.value.trim();if(!value)return;
+ const q=questions[questionIndex];const feedback=document.getElementById("feedback");
+ if(answersMatch(q,value)){
+  score++;feedback.textContent="✓ Верно!";feedback.className="feedback good";
+  waiting=true;document.getElementById("answerButton").disabled=true;
+  timer=setTimeout(()=>{timer=null;questionIndex++;nextQuestion();},850);
+ }else{
+  feedback.textContent="✗ Не совсем. Попробуй ещё раз — или нажми «Пропустить».";
+  feedback.className="feedback bad";
+ }
+}
+function skipQuestion(){if(waiting)return;questionIndex++;nextQuestion();}
+function finishQuiz(){
+ show("quiz");
+ const requiredPercent=currentDay===10?0.9:0.8;
+ const passed=score>=Math.ceil(questions.length*requiredPercent);
+ document.getElementById("quizTitle").textContent=passed?(currentDay===10?"🏆 Экзамен сдан!":"🎉 День пройден!"):"Попробуй ещё раз";
+ document.getElementById("quizInfo").textContent="Твой результат: "+score+" из "+questions.length+". Для прохождения нужно не менее "+Math.round(requiredPercent*100)+"%.";
+ document.querySelector(".question").innerHTML=passed?
+ "<h3 class='good'>Отличная работа!</h3><p class='muted'>"+(currentDay===10?"Ты успешно сдал итоговый экзамен и завершил курс MORSE ACADEMY!":"Ты успешно завершил "+lessons[currentDay].name+". Можешь выбрать любой другой урок или повторить этот.")+"</p>":
+ "<h3 class='bad'>Пока недостаточно баллов</h3><p class='muted'>Повтори символы, слова и предложения, затем попробуй ещё раз.</p>";
+ document.querySelector("#quiz > button").textContent="Вернуться к программе";
+ if(passed&&!completed.includes(currentDay)){completed.push(currentDay);save();}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.getElementById("quiz").style.display==="block")checkAnswer();});
+renderDays();
+</script>
+</body>
+</html>
