@@ -18,6 +18,8 @@ header{
 }
 header h1{color:#f4c76b;font-size:30px}
 header p{color:#b9c9c1;margin-top:10px}
+.home-button{margin-top:18px;background:#344a50;color:#fff}
+.home-button:hover{background:#49636b}
 main{max-width:1050px;margin:25px auto;padding:0 15px}
 .panel{
     background:#19272e;border:1px solid #30434a;
@@ -108,13 +110,14 @@ footer{text-align:center;color:#71847f;padding:25px}
 
 <header>
     <h1>📡 MORSE ACADEMY</h1>
-    <p>Освой азбуку Морзе за 10 дней</p>
+    <p>Освой азбуку Морзе за 10 дней и сдай итоговый экзамен</p>
+    <button class="home-button" onclick="window.location.href='index.html'">← На главную</button>
 </header>
 
 <main>
 <section class="panel">
     <h2>Твой прогресс</h2>
-    <div id="progressText">Пройдено: 0 из 10 дней</div>
+    <div id="progressText">Пройдено: 0 из 11 заданий</div>
     <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
     <p class="muted">Проходи уроки по порядку. Повторяй старые символы и сдавай экзамены.</p>
 </section>
@@ -127,9 +130,9 @@ footer{text-align:center;color:#71847f;padding:25px}
 <section class="panel" id="lesson">
     <h2 id="lessonTitle"></h2>
     <p class="muted" id="lessonDescription"></p>
-    <h3 style="margin-top:20px">Новые символы</h3>
+    <h3 id="newSymbolsTitle" style="margin-top:20px">Новые символы</h3>
     <div class="symbols" id="newSymbols"></div>
-    <h3>Повторение старых символов</h3>
+    <h3 id="oldSymbolsTitle">Повторение старых символов</h3>
     <div class="symbols" id="oldSymbols"></div>
     <button onclick="startQuiz()">Начать упражнения →</button>
     <button class="secondary" onclick="backToMenu()">К программе</button>
@@ -203,6 +206,19 @@ const sentenceTasks = {
  ]
 };
 
+const finalExamSentences = [
+ "HELLO WORLD",
+ "LEARN MORSE CODE",
+ "THE SKY IS BLUE",
+ "I LIKE SCIENCE",
+ "GOOD MORNING",
+ "TIME IS MONEY",
+ "NEVER GIVE UP",
+ "THE CAT IS BLACK",
+ "KNOWLEDGE IS POWER",
+ "SEE YOU TOMORROW"
+];
+
 let completed = JSON.parse(localStorage.getItem("morseCompleted") || "[]");
 let currentDay = 0;
 let questions = [];
@@ -213,8 +229,8 @@ let timer = null;
 
 function save(){ localStorage.setItem("morseCompleted",JSON.stringify(completed)); }
 function renderProgress(){
- document.getElementById("progressText").textContent="Пройдено: "+completed.length+" из 10 дней";
- document.getElementById("progress").style.width=(completed.length/10*100)+"%";
+ document.getElementById("progressText").textContent="Пройдено: "+completed.length+" из 11 заданий";
+ document.getElementById("progress").style.width=(completed.length/11*100)+"%";
 }
 function renderDays(){
  const container=document.getElementById("days"); container.innerHTML="";
@@ -226,6 +242,14 @@ function renderDays(){
   button.innerHTML="<strong>"+lesson.name+(done?" ✓":"")+"</strong><small>"+lesson.title+"</small><br><small>"+lesson.symbols.split("").join(" · ")+"</small>";
   button.onclick=()=>openLesson(i); container.appendChild(button);
  });
+ const examUnlocked=lessons.every((_,i)=>completed.includes(i));
+ const examDone=completed.includes(10);
+ const examButton=document.createElement("button");
+ examButton.className="day"+(examDone?" done":"");
+ examButton.disabled=!examUnlocked;
+ examButton.innerHTML="<strong>День 11"+(examDone?" ✓":"")+"</strong><small>Итоговый экзамен</small><br><small>10 предложений</small>";
+ examButton.onclick=()=>openLesson(10);
+ container.appendChild(examButton);
  renderProgress();
 }
 function show(id){
@@ -234,12 +258,29 @@ function show(id){
 }
 function makeSymbol(symbol){return '<div class="symbol"><b>'+symbol+'</b><span>'+morse[symbol]+'</span></div>';}
 function openLesson(index){
- currentDay=index; const lesson=lessons[index];
- const previous=lessons.slice(0,index).map(x=>x.symbols).join("");
- document.getElementById("lessonTitle").textContent=lesson.name+" — "+lesson.title;
- document.getElementById("lessonDescription").textContent=lesson.desc;
- document.getElementById("newSymbols").innerHTML=lesson.symbols.split("").map(makeSymbol).join("");
- document.getElementById("oldSymbols").innerHTML=previous?previous.split("").map(makeSymbol).join(""):"<p class='muted'>Пока нечего повторять. Это твой первый урок!</p>";
+ currentDay=index;
+ const isFinalExam=index===10;
+ const lesson=isFinalExam?null:lessons[index];
+ const newTitle=document.getElementById("newSymbolsTitle");
+ const oldTitle=document.getElementById("oldSymbolsTitle");
+ const newSymbols=document.getElementById("newSymbols");
+ const oldSymbols=document.getElementById("oldSymbols");
+ if(isFinalExam){
+  document.getElementById("lessonTitle").textContent="День 11 — Итоговый экзамен";
+  document.getElementById("lessonDescription").textContent="Тебя ждут 10 английских предложений, записанных азбукой Морзе. Расшифруй каждое. Для сдачи нужно правильно ответить минимум на 9 из 10.";
+  newTitle.style.display="none"; oldTitle.style.display="none";
+  newSymbols.style.display="none"; oldSymbols.style.display="none";
+  document.querySelector("#lesson button").textContent="Начать итоговый экзамен →";
+ }else{
+  const previous=lessons.slice(0,index).map(x=>x.symbols).join("");
+  document.getElementById("lessonTitle").textContent=lesson.name+" — "+lesson.title;
+  document.getElementById("lessonDescription").textContent=lesson.desc;
+  newTitle.style.display=""; oldTitle.style.display="";
+  newSymbols.style.display="grid"; oldSymbols.style.display="grid";
+  newSymbols.innerHTML=lesson.symbols.split("").map(makeSymbol).join("");
+  oldSymbols.innerHTML=previous?previous.split("").map(makeSymbol).join(""):"<p class='muted'>Пока нечего повторять. Это твой первый урок!</p>";
+  document.querySelector("#lesson button").textContent="Начать упражнения →";
+ }
  show("lesson");
 }
 function backToMenu(){if(timer){clearTimeout(timer);timer=null;} waiting=false;show("menu");renderDays();}
@@ -249,6 +290,10 @@ function normalizeMorse(value){return value.trim().replace(/[·•]/g,".").repla
 function addQuestion(kind,prompt,display,instruction,answer){questions.push({kind,prompt,display,instruction,answer});}
 function startQuiz(){
  if(timer){clearTimeout(timer);timer=null;}
+ if(currentDay===10){
+  questions=[];
+  finalExamSentences.forEach(sentence=>addQuestion("final-exam","Расшифруй предложение",encode(sentence),"Введи английское предложение, сохранив пробелы.",sentence));
+ }else{
  const all=lessons.slice(0,currentDay+1).map(x=>x.symbols).join("");
  const fresh=lessons[currentDay].symbols;
  const old=all.split("").filter(x=>!fresh.includes(x));
@@ -275,10 +320,11 @@ function startQuiz(){
    else addQuestion("sentence-encode","Передай предложение азбукой Морзе",task.text,"Введи код: буквы разделяй пробелами, слова — символом /",encode(task.text));
   });
  }
+ }
  questions=shuffle(questions);
  questionIndex=0;score=0;waiting=false;show("quiz");
- document.getElementById("quizTitle").textContent=lessons[currentDay].name+" — упражнения";
- document.getElementById("quizInfo").textContent="Здесь есть распознавание символов, слова и, на последних уроках, предложения.";
+ document.getElementById("quizTitle").textContent=currentDay===10?"День 11 — итоговый экзамен":lessons[currentDay].name+" — упражнения";
+ document.getElementById("quizInfo").textContent=currentDay===10?"Итоговая проверка: 10 предложений. Для сдачи нужно не менее 9 правильных ответов.":"Здесь есть распознавание символов, слова и, на последних уроках, предложения.";
  document.querySelector(".question").innerHTML='<p id="questionNumber"></p><h3 id="questionPrompt" style="text-align:center"></h3><div class="morse" id="questionMorse"></div><p class="muted" id="questionInstruction" style="text-align:center"></p><input id="answer" maxlength="160" autocomplete="off" placeholder="Введи ответ"><button id="answerButton" onclick="checkAnswer()">Ответить</button><button class="secondary" id="skipButton" onclick="skipQuestion()">Пропустить</button><div class="feedback" id="feedback"></div>';
  document.querySelector("#quiz > button").textContent="Выйти из упражнения";
  nextQuestion();
@@ -317,11 +363,12 @@ function checkAnswer(){
 function skipQuestion(){if(waiting)return;questionIndex++;nextQuestion();}
 function finishQuiz(){
  show("quiz");
- const passed=score>=Math.ceil(questions.length*0.8);
- document.getElementById("quizTitle").textContent=passed?"🎉 День пройден!":"Попробуй ещё раз";
- document.getElementById("quizInfo").textContent="Твой результат: "+score+" из "+questions.length+". Для прохождения нужно не менее 80%.";
+ const requiredPercent=currentDay===10?0.9:0.8;
+ const passed=score>=Math.ceil(questions.length*requiredPercent);
+ document.getElementById("quizTitle").textContent=passed?(currentDay===10?"🏆 Экзамен сдан!":"🎉 День пройден!"):"Попробуй ещё раз";
+ document.getElementById("quizInfo").textContent="Твой результат: "+score+" из "+questions.length+". Для прохождения нужно не менее "+Math.round(requiredPercent*100)+"%.";
  document.querySelector(".question").innerHTML=passed?
- "<h3 class='good'>Отличная работа!</h3><p class='muted'>Ты успешно завершил "+lessons[currentDay].name+". Следующий урок теперь доступен.</p>":
+ "<h3 class='good'>Отличная работа!</h3><p class='muted'>"+(currentDay===10?"Ты успешно сдал итоговый экзамен и завершил курс MORSE ACADEMY!":"Ты успешно завершил "+lessons[currentDay].name+". Следующий урок теперь доступен.")+"</p>":
  "<h3 class='bad'>Пока недостаточно баллов</h3><p class='muted'>Повтори символы, слова и предложения, затем попробуй ещё раз.</p>";
  document.querySelector("#quiz > button").textContent="Вернуться к программе";
  if(passed&&!completed.includes(currentDay)){completed.push(currentDay);save();}
