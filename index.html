@@ -113,8 +113,6 @@ button:active {
 
 <nav>
 <button class="active" onclick="openPage('learn',this)">Обучение</button>
-<button onclick="openPage('dictionary',this)">Словарь</button>
-<button onclick="openPage('exam',this)">Экзамен</button>
 <button class="primary" onclick="window.location.href='morse-course.html'">Учиться за 10 дней</button>
 </nav>
 
@@ -140,40 +138,7 @@ button:active {
 </div>
 </section>
 
-<section id="dictionary" class="section">
-<h2>Словарь Морзе</h2>
-<p>Здесь собраны все буквы английского алфавита и цифры.</p>
-<div class="card">
-<table>
-<thead><tr><th>Буква</th><th>Азбука Морзе</th></tr></thead>
-<tbody id="dictionaryTable"></tbody>
-</table>
-</div>
-</section>
 
-<section id="exam" class="section">
-<h2>Экзамен</h2>
-<div id="examStart" class="card">
-<h3>Проверка знаний</h3>
-<p>Тебе предстоит расшифровать 10 английских предложений.</p>
-<p>Ответы вводятся английскими буквами.</p>
-<p><b>ВНИМАНИЕ:</b> если покинешь экзамен, он будет автоматически провален. Даже если ты перейдёшь в словарь!</p>
-<button class="primary" onclick="startExam()">НАЧАТЬ ЭКЗАМЕН</button>
-</div>
-
-<div id="examWork" class="hidden">
-<div class="card">
-<p id="progress"></p>
-<h3>Расшифруй предложение:</h3>
-<div class="morse" id="question"></div>
-<input id="answer" placeholder="Введи ответ английскими буквами..." autocomplete="off">
-<button class="primary" onclick="checkAnswer()">ОТВЕТИТЬ</button>
-<p id="feedback"></p>
-</div>
-</div>
-
-<div id="examResult" class="card hidden"></div>
-</section>
 
 </main>
 
@@ -190,19 +155,8 @@ U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",
 5:".....",6:"-....",7:"--...",8:"---..",9:"----."
 };
 
-function encode(text){
- return text.toUpperCase().split("").map(c=>{
-  if(c===" ")return "/";
-  return morse[c]||"";
- }).join("   ");
-}
 
 function openPage(id,btn){
- if(examRunning && id!=="exam"){
-  examRunning=false;
-  examFailed=true;
-  showFailure();
- }
  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
@@ -221,116 +175,8 @@ function makeLetterCards(){
  });
 }
 
-function makeDictionary(){
- let table=document.getElementById("dictionaryTable");
- Object.entries(morse).forEach(([letter,code])=>{
-  let tr=document.createElement("tr");
-  tr.innerHTML="<td><b>"+letter+"</b></td><td class='morse'>"+code+"</td>";
-  table.appendChild(tr);
- });
-}
-
-const questions=[
-"HELLO WORLD",
-"LEARN MORSE CODE",
-"THE SKY IS BLUE",
-"I LIKE SCIENCE",
-"GOOD MORNING",
-"TIME IS MONEY",
-"NEVER GIVE UP",
-"THE CAT IS BLACK",
-"KNOWLEDGE IS POWER",
-"SEE YOU TOMORROW"
-];
-
-let current=0;
-let score=0;
-let examRunning=false;
-let examFailed=false;
-
-function startExam(){
- current=0;score=0;
- examFailed=false;
- examRunning=true;
- document.getElementById("examStart").classList.add("hidden");
- document.getElementById("examResult").classList.add("hidden");
- document.getElementById("examWork").classList.remove("hidden");
- showQuestion();
-}
-
-function showQuestion(){
- document.getElementById("progress").textContent=
- "Вопрос "+(current+1)+" из "+questions.length;
- document.getElementById("question").textContent=encode(questions[current]);
- document.getElementById("answer").value="";
- document.getElementById("feedback").textContent="";
-}
-
-function checkAnswer(){
- if(!examRunning)return;
- let input=document.getElementById("answer").value
- .toUpperCase().trim().replace(/\s+/g," ");
- let correct=questions[current];
- let feedback=document.getElementById("feedback");
-
- if(input===correct){
-  score++;
-  feedback.textContent="✓ Правильно!";
-  feedback.style.color="#66d69a";
- }else{
-  feedback.textContent="✗ Неправильно. Правильный ответ: "+correct;
-  feedback.style.color="#ff7777";
- }
-
- current++;
- if(current>=questions.length){
-  finishExam();
- }else{
-  setTimeout(()=>{
-   if(examRunning)showQuestion();
-  },1200);
- }
-}
-
-function finishExam(){
- examRunning=false;
- document.getElementById("examWork").classList.add("hidden");
- let result=document.getElementById("examResult");
- result.classList.remove("hidden");
- let percent=Math.round(score/questions.length*100);
- result.innerHTML=`
- <h2>Экзамен завершён!</h2>
- <p class="result">Результат: ${score} / ${questions.length}</p>
- <p>Точность: ${percent}%</p>
- <h3>${percent>=90?"Отлично! Ты мастер Морзе!":
- percent>=70?"Хороший результат!":
- percent>=50?"Неплохо, но нужно потренироваться.":
- "Стоит повторить алфавит."}</h3>
- <button class="primary" onclick="resetExam()">ПРОЙТИ ЕЩЁ РАЗ</button>`;
-}
-
-function showFailure(){
- document.getElementById("examWork").classList.add("hidden");
- document.getElementById("examStart").classList.add("hidden");
- let result=document.getElementById("examResult");
- result.classList.remove("hidden");
- result.innerHTML=`
- <h2 style="color:#ff7777">ЭКЗАМЕН ПРОВАЛЕН</h2>
- <p>Ты покинул экзамен во время прохождения.</p>
- <p>Результаты аннулированы.</p>
- <button class="primary" onclick="resetExam()">НАЧАТЬ ЗАНОВО</button>`;
-}
-
-function resetExam(){
- examRunning=false;
- examFailed=false;
- document.getElementById("examStart").classList.remove("hidden");
- document.getElementById("examWork").classList.add("hidden");
- document.getElementById("examResult").classList.add("hidden");
-}
 
 makeLetterCards();
-makeDictionary();
 </script>
 </body>
 </html>
