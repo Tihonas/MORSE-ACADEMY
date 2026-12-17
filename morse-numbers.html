@@ -6,10 +6,145 @@
 header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#142c28,#1c3c35);border-bottom:2px solid #d5a84c}
 h1{color:#f4c76b;margin:0}header p{color:#b9c9c1}main{max-width:950px;margin:25px auto;padding:0 15px}.panel{background:#19272e;border:1px solid #30434a;border-radius:15px;padding:20px;margin-bottom:18px}
 h2{color:#f4c76b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.digit{background:#243840;border:1px solid #43585d;border-radius:10px;padding:15px;text-align:center}.digit b{display:block;font-size:26px;color:#f4c76b;margin-bottom:8px}.code{font-size:21px;letter-spacing:3px}button{background:#d5a84c;color:#17221e;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}.secondary{background:#344a50;color:#fff}input{width:100%;padding:14px;background:#101a20;color:white;border:1px solid #60777c;border-radius:8px;font-size:18px;margin:10px 0;text-transform:uppercase}.muted{color:#aabbb8;line-height:1.6}.morse{font-size:38px;letter-spacing:7px;color:#f4c76b;text-align:center;padding:20px}.good{color:#7fe0a0}.bad{color:#ff8585}.progress{height:12px;background:#34444a;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#d5a84c}footer{text-align:center;color:#71847f;padding:25px}
+
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px}
+.mode-card{display:block;width:100%;text-align:left;background:#20343b;border:1px solid #53676c;color:#eaf0ed;border-radius:14px;padding:22px;cursor:pointer;min-height:145px}
+.mode-card:hover{border-color:#f4c76b;transform:translateY(-3px)}
+.mode-card .mode-icon{font-size:30px;display:block;margin-bottom:10px}
+.mode-card strong{display:block;color:#f4c76b;font-size:19px;margin-bottom:8px}
+.mode-card small{display:block;color:#bdc9c6;line-height:1.5;font-weight:normal}
+.audio-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:15px}
+.audio-day{background:#20343b;border:1px solid #40545a;color:#eaf0ed;border-radius:12px;padding:15px;text-align:left;cursor:pointer}
+.audio-day:hover{border-color:#e4b958;transform:translateY(-2px)}
+.audio-day.done{border-color:#65bd88}
+.audio-day strong{display:block;color:#f4c76b;margin-bottom:7px}
+.audio-box{background:#20343b;border:1px solid #40545a;border-radius:12px;padding:20px;margin-top:15px}
+.audio-answer{width:100%;padding:14px;background:#101a20;color:white;border:1px solid #60777c;border-radius:8px;font-size:18px;margin:12px 0;text-transform:uppercase}
+.audio-progress{height:10px;background:#34444a;border-radius:20px;overflow:hidden;margin:12px 0}
+.audio-progress>div{height:100%;width:0;background:#d5a84c;transition:width .2s}
+.audio-feedback{min-height:24px;font-weight:bold;margin:10px 0}
+.audio-good{color:#7fe0a0}.audio-bad{color:#ff8585}
+.sound-play{font-size:17px;padding:15px 24px}
+@media(max-width:500px){.mode-card{min-height:0}.audio-box{padding:14px}}
+
+
+
+/* MORSE ACADEMY — спокойная голубая тема в стиле робототехники */
+:root{
+  color-scheme:dark;
+  --bg:#07182a;
+  --panel:rgba(13,35,57,.88);
+  --panel-2:rgba(17,48,75,.88);
+  --line:rgba(92,174,220,.25);
+  --cyan:#72d7ff;
+  --blue:#379bd8;
+  --text:#eaf6ff;
+  --muted:#a9c5d8;
+}
+html{min-height:100%;background:var(--bg)}
+body{
+  position:relative;isolation:isolate;min-height:100vh;
+  color:var(--text)!important;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(28,112,166,.24),transparent 36%),
+    radial-gradient(ellipse at 88% 82%,rgba(28,91,151,.20),transparent 38%),
+    linear-gradient(145deg,#07182a 0%,#0a2036 48%,#071729 100%)!important;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(112,190,230,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(112,190,230,.035) 1px,transparent 1px),
+    radial-gradient(circle at 1px 1px,rgba(142,213,245,.13) 1px,transparent 1.5px);
+  background-size:42px 42px,42px 42px,84px 84px;
+  opacity:.30;
+  mask-image:linear-gradient(to bottom,black,transparent 95%);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(230px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(91,197,245,.105),transparent 72%);
+  opacity:.9;
+}
+header{
+  background:linear-gradient(120deg,rgba(10,39,65,.96),rgba(14,58,88,.93))!important;
+  border-bottom:1px solid rgba(104,205,248,.42)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.16);
+}
+header h1,h1,h2,h3,.day strong,.symbol b,.mode-card strong,.audio-day strong,.digit b,.letter b,th{
+  color:var(--cyan)!important;
+}
+header p,.muted,footer{color:var(--muted)!important}
+.panel,.card,.audio-box,.question{
+  background:var(--panel)!important;border:1px solid var(--line)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.13);
+  backdrop-filter:blur(8px);
+}
+.day,.symbol,.mode-card,.audio-day,.digit,.letter{
+  background:var(--panel-2)!important;border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+.day:hover:not(:disabled),.symbol:hover,.mode-card:hover,.audio-day:hover,.card:hover,.letter:hover,.digit:hover{
+  border-color:rgba(112,215,255,.68)!important;
+  box-shadow:0 8px 24px rgba(54,169,224,.13)!important;
+}
+button,.primary{
+  background:linear-gradient(135deg,#237db8,#36a8d7)!important;
+  color:#f4fbff!important;border:1px solid rgba(133,220,255,.24)!important;
+  box-shadow:0 4px 13px rgba(18,119,177,.13);
+}
+button:hover,.primary:hover{background:linear-gradient(135deg,#319bd5,#56c4e9)!important;box-shadow:0 6px 18px rgba(54,169,224,.22)!important}
+.secondary,.home-button{background:#173d5a!important;color:#dff5ff!important;border:1px solid rgba(116,194,232,.24)!important}
+.secondary:hover,.home-button:hover{background:#205579!important}
+input,.audio-answer{
+  background:rgba(5,22,38,.92)!important;color:var(--text)!important;
+  border:1px solid rgba(104,183,222,.4)!important;
+}
+input:focus,.audio-answer:focus{outline:2px solid rgba(91,197,245,.25);border-color:var(--cyan)!important}
+.morse,.symbol span,.code{color:#bcecff!important}
+.progress-bg,.audio-progress,.progress{background:rgba(105,159,190,.22)!important}
+.progress-fill,.audio-progress>div,.bar{background:linear-gradient(90deg,#238bc7,#75ddff)!important}
+.good,.audio-good{color:#8ce5b5!important}.bad,.audio-bad{color:#ff9b9b!important}
+footer{opacity:.82}
+#cursor-dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.52}
+@media(max-width:600px){body::after{background-size:52px 52px,52px 52px,104px 104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}#cursor-dust{display:none}}
+
 </style></head><body>
-<header><h1>🔢 Цифры в азбуке Морзе</h1><p>Один урок — все десять цифр — итоговая проверка</p><button class="secondary" onclick="location.href='index.html'">← На главную</button></header>
-<main><section class="panel"><h2>Урок: цифры от 0 до 9</h2><p class="muted">У всех цифр в азбуке Морзе ровно пять сигналов. Запомни комбинации, а затем проверь себя.</p><div class="grid" id="digits"></div></section>
-<section class="panel"><h2>Проверка знаний</h2><p class="muted" id="status">В проверке будет 20 вопросов: распознавание сигнала и запись кода. Для успешного завершения нужно 16 правильных ответов.</p><div class="progress"><div class="bar" id="bar"></div></div><div id="quizArea"><button onclick="startQuiz()">Начать проверку →</button></div></section></main><footer>MORSE ACADEMY • Учись каждый день</footer>
+<header><h1>🔢 Цифры в азбуке Морзе</h1><p>Письменное обучение и аудирование · все десять цифр</p><button class="secondary" onclick="location.href='index.html'">← На главную</button></header>
+<main>
+<section class="panel" id="modePicker">
+  <h2>Выбери способ обучения</h2>
+  <p class="muted">Все уроки доступны сразу. Можешь открыть любой урок в любое время — проходить их по порядку необязательно.</p>
+  <div class="mode-grid">
+    <button class="mode-card" onclick="selectMode('written')">
+      <span class="mode-icon">📖</span><strong>Письменное обучение</strong>
+      <small>Изучение букв, таблица Морзе, задания со словами и письменный экзамен.</small>
+    </button>
+    <button class="mode-card" onclick="selectMode('audio')">
+      <span class="mode-icon">🎧</span><strong>Аудирование</strong>
+      <small>Слушай короткие и длинные сигналы, распознавай буквы, слова и предложения.</small>
+    </button>
+  </div>
+</section>
+
+<div id="writtenArea" style="display:none"><section class="panel"><h2>Урок: цифры от 0 до 9</h2><p class="muted">У всех цифр в азбуке Морзе ровно пять сигналов. Запомни комбинации, а затем проверь себя.</p><div class="grid" id="digits"></div><button class="secondary" onclick="showModePicker()">← К выбору обучения</button>
+</section>
+<section class="panel"><h2>Проверка знаний</h2><p class="muted" id="status">В проверке будет 20 вопросов: распознавание сигнала и запись кода. Для успешного завершения нужно 16 правильных ответов.</p><div class="progress"><div class="bar" id="bar"></div></div><div id="quizArea"><button onclick="startQuiz()">Начать проверку →</button></div></section></div>
+
+<div id="audioArea" style="display:none">
+<section class="panel" id="audioMenu">
+<h2>🎧 Аудирование цифр</h2><p class="muted">Один урок: прослушай сигналы всех цифр, затем пройди проверку на слух. Урок доступен сразу.</p>
+<div>Пройдено: <strong id="audioProgressText">0 из 1</strong></div><div class="audio-progress"><div id="audioProgressBar"></div></div>
+<button onclick="startNumberAudio()">Урок 1 — все цифры</button><button class="secondary" onclick="showModePicker()">← К выбору обучения</button>
+</section>
+<section class="panel" id="audioExercise" style="display:none">
+<h2 id="audioTitle">Аудирование цифр</h2><p class="muted" id="audioDescription">Прослушай сигнал и введи цифру.</p>
+<div class="audio-box"><p id="audioCounter" class="muted"></p><h3 id="audioPrompt">Какая цифра прозвучала?</h3><button class="sound-play" onclick="replayNumberAudio()">▶ Прослушать сигнал</button><button type="button" class="secondary" onclick="replayNumberAudioSlow()">🐢 Медленно</button>
+<input class="audio-answer" id="audioAnswer" placeholder="Введи цифру" maxlength="5"><button id="audioCheckButton" onclick="checkNumberAudio()">Ответить</button><button class="secondary" onclick="skipNumberAudio()">Пропустить</button><div id="audioFeedback" class="audio-feedback"></div></div>
+<button class="secondary" onclick="backNumberAudio()">← К уроку аудирования</button>
+</section></div>
+</main><footer>MORSE ACADEMY • Учись каждый день</footer>
 <script>
 const codes={0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
 const grid=document.getElementById('digits');Object.entries(codes).forEach(([n,c])=>{const d=document.createElement('div');d.className='digit';d.innerHTML='<b>'+n+'</b><span class="code">'+c+'</span>';grid.appendChild(d)});
@@ -22,4 +157,47 @@ function check(){if(waiting)return;const q=questions[index],v=document.getElemen
 function skip(){if(waiting)return;index++;next()}
 function finish(){const passed=score>=16;if(passed)localStorage.setItem('morseNumbersCompleted','yes');document.getElementById('bar').style.width='100%';document.getElementById('status').textContent='Результат: '+score+' из 20. '+(passed?'Проверка пройдена! Отличная работа.':'Нужно 16 правильных ответов. Повтори таблицу и попробуй снова.');document.getElementById('quizArea').innerHTML='<h2 class="'+(passed?'good':'bad')+'">'+(passed?'🏆 Цифры освоены!':'Попробуй ещё раз')+'</h2><button onclick="startQuiz()">Повторить проверку</button>'}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('answer'))check()});
-</script></body></html>
+
+function selectMode(mode){document.getElementById('modePicker').style.display='none';document.getElementById('writtenArea').style.display=mode==='written'?'block':'none';document.getElementById('audioArea').style.display=mode==='audio'?'block':'none';}
+function showModePicker(){stopNumberAudio();document.getElementById('writtenArea').style.display='none';document.getElementById('audioArea').style.display='none';document.getElementById('modePicker').style.display='block';}
+let numberAudioQuestions=[],numberAudioIndex=0,numberAudioScore=0,numberAudioWaiting=false,numberAudioToken=0,numberAudioContext=null,numberAudioOscillators=new Set();
+function startNumberAudio(){numberAudioQuestions=shuffle(Object.entries(codes).map(([n,code])=>({answer:n,code})));numberAudioIndex=0;numberAudioScore=0;document.getElementById('audioMenu').style.display='none';document.getElementById('audioExercise').style.display='block';document.getElementById('audioTitle').textContent='Урок 1 — распознавание цифр';document.getElementById('audioDescription').textContent='Прослушай все десять сигналов и введи соответствующие цифры.';nextNumberAudio();}
+function stopNumberAudio(){numberAudioToken++;for(const o of numberAudioOscillators){try{o.stop()}catch(e){}}numberAudioOscillators.clear();}
+function numberSleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function numberTone(duration,token){if(token!==numberAudioToken)return;if(!numberAudioContext)numberAudioContext=new (window.AudioContext||window.webkitAudioContext)();if(numberAudioContext.state==='suspended')await numberAudioContext.resume();if(token!==numberAudioToken)return;const o=numberAudioContext.createOscillator(),g=numberAudioContext.createGain(),now=numberAudioContext.currentTime;o.type='sine';o.frequency.value=650;o.connect(g);g.connect(numberAudioContext.destination);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.22,now+.008);g.gain.setValueAtTime(.22,now+duration-.01);g.gain.linearRampToValueAtTime(0,now+duration);numberAudioOscillators.add(o);await new Promise(resolve=>{o.onended=()=>{numberAudioOscillators.delete(o);resolve()};o.start(now);o.stop(now+duration+.01)});}
+async function playNumberCode(code,token,speed=1){for(let i=0;i<code.length;i++){if(token!==numberAudioToken)return;await numberTone((code[i]==='.'?.12:.36)*speed,token);if(i<code.length-1)await numberSleep(.12*1000*speed);}}
+function replayNumberAudio(){const q=numberAudioQuestions[numberAudioIndex];if(!q)return;stopNumberAudio();const t=numberAudioToken;playNumberCode(q.code,t,1).catch(()=>{});}
+function replayNumberAudioSlow(){const q=numberAudioQuestions[numberAudioIndex];if(!q)return;stopNumberAudio();const t=numberAudioToken;playNumberCode(q.code,t,2).catch(()=>{});}
+function nextNumberAudio(){if(numberAudioIndex>=numberAudioQuestions.length){finishNumberAudio();return;}numberAudioWaiting=false;const q=numberAudioQuestions[numberAudioIndex];document.getElementById('audioCounter').textContent='Вопрос '+(numberAudioIndex+1)+' из 10';document.getElementById('audioPrompt').textContent='Какая цифра прозвучала?';document.getElementById('audioAnswer').value='';document.getElementById('audioFeedback').textContent='';document.getElementById('audioCheckButton').disabled=false;}
+function checkNumberAudio(){if(numberAudioWaiting)return;const v=document.getElementById('audioAnswer').value.trim(),q=numberAudioQuestions[numberAudioIndex],f=document.getElementById('audioFeedback');if(!v)return;if(v===q.answer){numberAudioScore++;f.textContent='✓ Верно!';f.className='audio-feedback audio-good';numberAudioWaiting=true;document.getElementById('audioCheckButton').disabled=true;setTimeout(()=>{numberAudioIndex++;nextNumberAudio()},600);}else{f.textContent='✗ Попробуй ещё раз или пропусти.';f.className='audio-feedback audio-bad';}}
+function skipNumberAudio(){if(numberAudioWaiting)return;stopNumberAudio();numberAudioIndex++;nextNumberAudio();}
+function finishNumberAudio(){stopNumberAudio();const passed=numberAudioScore>=8;if(passed)localStorage.setItem('morseListeningNumbersCompleted','yes');document.getElementById('audioTitle').textContent=passed?'🏆 Аудирование цифр пройдено!':'Попробуй ещё раз';document.getElementById('audioDescription').textContent='Результат: '+numberAudioScore+' из 10. Для прохождения нужно 8 правильных ответов.';document.querySelector('#audioExercise .audio-box').innerHTML='<h3 class="'+(passed?'audio-good':'audio-bad')+'">'+(passed?'Отличная работа!':'Повтори сигналы и попробуй снова.')+'</h3>';document.getElementById('audioProgressText').textContent=passed?'1 из 1':'0 из 1';document.getElementById('audioProgressBar').style.width=passed?'100%':'0%';}
+function backNumberAudio(){stopNumberAudio();document.getElementById('audioExercise').style.display='none';document.getElementById('audioMenu').style.display='block';}
+if(localStorage.getItem('morseListeningNumbersCompleted')==='yes'){document.getElementById('audioProgressText').textContent='1 из 1';document.getElementById('audioProgressBar').style.width='100%';}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('audioExercise').style.display==='block'&&document.getElementById('audioAnswer'))checkNumberAudio();});
+
+</script>
+<script>
+(()=>{
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const canvas=document.createElement('canvas');canvas.id='cursor-dust';canvas.setAttribute('aria-hidden','true');document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],last=0,raf=0;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+  resize();addEventListener('resize',resize,{passive:true});
+  addEventListener('pointermove',e=>{
+    document.body.style.setProperty('--pointer-x',e.clientX+'px');
+    document.body.style.setProperty('--pointer-y',e.clientY+'px');
+    const now=performance.now();if(now-last<34)return;last=now;
+    particles.push({x:e.clientX,y:e.clientY,r:1+Math.random()*.7,a:.14,life:1});
+    if(particles.length>34)particles.shift();
+    if(!raf)raf=requestAnimationFrame(draw);
+  },{passive:true});
+  function draw(){raf=0;ctx.clearRect(0,0,w,h);let alive=[];
+    for(const p of particles){p.life-=.025;p.a*=.965;p.r*=.994;if(p.life>0){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(119,218,255,'+(p.a*p.life)+')';ctx.fill();alive.push(p)}}
+    particles=alive;if(particles.length)raf=requestAnimationFrame(draw);
+  }
+})();
+</script>
+
+</body></html>
