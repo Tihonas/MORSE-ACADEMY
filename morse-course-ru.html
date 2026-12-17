@@ -104,22 +104,145 @@ footer{text-align:center;color:#71847f;padding:25px}
     header h1{font-size:24px}
     .morse{font-size:27px}
 }
+
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px}
+.mode-card{display:block;width:100%;text-align:left;background:#20343b;border:1px solid #53676c;color:#eaf0ed;border-radius:14px;padding:22px;cursor:pointer;min-height:145px}
+.mode-card:hover{border-color:#f4c76b;transform:translateY(-3px)}
+.mode-card .mode-icon{font-size:30px;display:block;margin-bottom:10px}
+.mode-card strong{display:block;color:#f4c76b;font-size:19px;margin-bottom:8px}
+.mode-card small{display:block;color:#bdc9c6;line-height:1.5;font-weight:normal}
+.audio-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:15px}
+.audio-day{background:#20343b;border:1px solid #40545a;color:#eaf0ed;border-radius:12px;padding:15px;text-align:left;cursor:pointer}
+.audio-day:hover{border-color:#e4b958;transform:translateY(-2px)}
+.audio-day.done{border-color:#65bd88}
+.audio-day strong{display:block;color:#f4c76b;margin-bottom:7px}
+.audio-box{background:#20343b;border:1px solid #40545a;border-radius:12px;padding:20px;margin-top:15px}
+.audio-answer{width:100%;padding:14px;background:#101a20;color:white;border:1px solid #60777c;border-radius:8px;font-size:18px;margin:12px 0;text-transform:uppercase}
+.audio-progress{height:10px;background:#34444a;border-radius:20px;overflow:hidden;margin:12px 0}
+.audio-progress>div{height:100%;width:0;background:#d5a84c;transition:width .2s}
+.audio-feedback{min-height:24px;font-weight:bold;margin:10px 0}
+.audio-good{color:#7fe0a0}.audio-bad{color:#ff8585}
+.sound-play{font-size:17px;padding:15px 24px}
+@media(max-width:500px){.mode-card{min-height:0}.audio-box{padding:14px}}
+
+
+
+/* MORSE ACADEMY — спокойная голубая тема в стиле робототехники */
+:root{
+  color-scheme:dark;
+  --bg:#07182a;
+  --panel:rgba(13,35,57,.88);
+  --panel-2:rgba(17,48,75,.88);
+  --line:rgba(92,174,220,.25);
+  --cyan:#72d7ff;
+  --blue:#379bd8;
+  --text:#eaf6ff;
+  --muted:#a9c5d8;
+}
+html{min-height:100%;background:var(--bg)}
+body{
+  position:relative;isolation:isolate;min-height:100vh;
+  color:var(--text)!important;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(28,112,166,.24),transparent 36%),
+    radial-gradient(ellipse at 88% 82%,rgba(28,91,151,.20),transparent 38%),
+    linear-gradient(145deg,#07182a 0%,#0a2036 48%,#071729 100%)!important;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(112,190,230,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(112,190,230,.035) 1px,transparent 1px),
+    radial-gradient(circle at 1px 1px,rgba(142,213,245,.13) 1px,transparent 1.5px);
+  background-size:42px 42px,42px 42px,84px 84px;
+  opacity:.30;
+  mask-image:linear-gradient(to bottom,black,transparent 95%);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(230px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(91,197,245,.105),transparent 72%);
+  opacity:.9;
+}
+header{
+  background:linear-gradient(120deg,rgba(10,39,65,.96),rgba(14,58,88,.93))!important;
+  border-bottom:1px solid rgba(104,205,248,.42)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.16);
+}
+header h1,h1,h2,h3,.day strong,.symbol b,.mode-card strong,.audio-day strong,.digit b,.letter b,th{
+  color:var(--cyan)!important;
+}
+header p,.muted,footer{color:var(--muted)!important}
+.panel,.card,.audio-box,.question{
+  background:var(--panel)!important;border:1px solid var(--line)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.13);
+  backdrop-filter:blur(8px);
+}
+.day,.symbol,.mode-card,.audio-day,.digit,.letter{
+  background:var(--panel-2)!important;border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+.day:hover:not(:disabled),.symbol:hover,.mode-card:hover,.audio-day:hover,.card:hover,.letter:hover,.digit:hover{
+  border-color:rgba(112,215,255,.68)!important;
+  box-shadow:0 8px 24px rgba(54,169,224,.13)!important;
+}
+button,.primary{
+  background:linear-gradient(135deg,#237db8,#36a8d7)!important;
+  color:#f4fbff!important;border:1px solid rgba(133,220,255,.24)!important;
+  box-shadow:0 4px 13px rgba(18,119,177,.13);
+}
+button:hover,.primary:hover{background:linear-gradient(135deg,#319bd5,#56c4e9)!important;box-shadow:0 6px 18px rgba(54,169,224,.22)!important}
+.secondary,.home-button{background:#173d5a!important;color:#dff5ff!important;border:1px solid rgba(116,194,232,.24)!important}
+.secondary:hover,.home-button:hover{background:#205579!important}
+input,.audio-answer{
+  background:rgba(5,22,38,.92)!important;color:var(--text)!important;
+  border:1px solid rgba(104,183,222,.4)!important;
+}
+input:focus,.audio-answer:focus{outline:2px solid rgba(91,197,245,.25);border-color:var(--cyan)!important}
+.morse,.symbol span,.code{color:#bcecff!important}
+.progress-bg,.audio-progress,.progress{background:rgba(105,159,190,.22)!important}
+.progress-fill,.audio-progress>div,.bar{background:linear-gradient(90deg,#238bc7,#75ddff)!important}
+.good,.audio-good{color:#8ce5b5!important}.bad,.audio-bad{color:#ff9b9b!important}
+footer{opacity:.82}
+#cursor-dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.52}
+@media(max-width:600px){body::after{background-size:52px 52px,52px 52px,104px 104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}#cursor-dust{display:none}}
+
 </style>
 </head>
 <body>
 
 <header>
     <h1>📡 MORSE ACADEMY</h1>
-    <p>Русская азбука Морзе · 10 уроков и итоговый экзамен</p>
+    <p>Русская азбука Морзе · письменное обучение и аудирование</p>
     <button class="home-button" onclick="window.location.href='index.html'">← На главную</button>
 </header>
 
 <main>
+
+<section class="panel" id="modePicker">
+  <h2>Выбери способ обучения</h2>
+  <p class="muted">Все уроки доступны сразу. Можешь открыть любой урок в любое время — проходить их по порядку необязательно.</p>
+  <div class="mode-grid">
+    <button class="mode-card" onclick="selectMode('written')">
+      <span class="mode-icon">📖</span><strong>Письменное обучение</strong>
+      <small>Изучение букв, таблица Морзе, задания со словами и письменный экзамен.</small>
+    </button>
+    <button class="mode-card" onclick="selectMode('audio')">
+      <span class="mode-icon">🎧</span><strong>Аудирование</strong>
+      <small>Слушай короткие и длинные сигналы, распознавай буквы, слова и предложения.</small>
+    </button>
+  </div>
+</section>
+
+<div id="writtenArea" style="display:none">
+
 <section class="panel">
     <h2>Твой прогресс</h2>
     <div id="progressText">Пройдено: 0 из 11 заданий</div>
     <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
     <p class="muted">Выбирай любой урок в любом порядке. Прогресс сохраняется отдельно для этого курса.</p>
+<button class="secondary" onclick="showModePicker()">← К выбору обучения</button>
 </section>
 
 <section class="panel" id="menu">
@@ -152,6 +275,40 @@ footer{text-align:center;color:#71847f;padding:25px}
     </div>
     <button class="secondary" onclick="backToMenu()">Выйти из упражнения</button>
 </section>
+
+</div>
+
+<div id="audioArea" style="display:none">
+  <section class="panel" id="audioMenu">
+    <h2>🎧 Звуковое обучение</h2>
+    <p class="muted">Выбирай любой урок. Сначала будут отдельные буквы, затем слова и целые сообщения.</p>
+    <div>Пройдено: <strong id="audioProgressText">0</strong></div>
+    <div class="audio-progress"><div id="audioProgressBar"></div></div>
+    <div class="audio-days" id="audioDays"></div>
+    <button class="secondary" onclick="showModePicker()">← К выбору обучения</button>
+  </section>
+  <section class="panel" id="audioExercise" style="display:none">
+    <h2 id="audioTitle">Аудирование</h2>
+    <p class="muted" id="audioDescription"></p>
+    <div class="audio-box">
+      <p id="audioCounter" class="muted">Задание 1</p>
+      <h3 id="audioPrompt" style="text-align:center;margin:15px 0">Прослушай сигнал</h3>
+      <button class="sound-play" id="audioPlayButton" onclick="replayAudioQuestion()">▶ Прослушать сигнал</button>
+      <button type="button" class="secondary" onclick="replayAudioQuestionSlow()">🐢 Медленно</button>
+      <div class="muted" id="audioHint" style="text-align:center;margin:12px 0">
+        <p>Подсказка: <b>.</b> — короткий сигнал, <b>—</b> — длинный сигнал.</p>
+        <button type="button" class="secondary" onclick="playHintSignal('.')">▶ Послушать точку (короткий)</button>
+        <button type="button" class="secondary" onclick="playHintSignal('-')">▶ Послушать тире (длинный)</button>
+      </div>
+      <input class="audio-answer" id="audioAnswer" autocomplete="off" placeholder="Введи услышанное" maxlength="100">
+      <button id="audioCheckButton" onclick="checkAudioAnswer()">Ответить</button>
+      <button class="secondary" onclick="skipAudioQuestion()">Пропустить</button>
+      <div id="audioFeedback" class="audio-feedback"></div>
+    </div>
+    <button class="secondary" onclick="backAudioMenu()">← К урокам аудирования</button>
+  </section>
+</div>
+
 </main>
 
 <footer>MORSE ACADEMY • Учись каждый день</footer>
@@ -285,6 +442,168 @@ function openLesson(index){
  show("lesson");
 }
 function backToMenu(){if(timer){clearTimeout(timer);timer=null;} waiting=false;show("menu");renderDays();}
+// Отдельный прогресс аудирования. Он не зависит от письменного курса.
+const audioStorageKey = "morseListeningRuCompleted";
+let audioCompleted = JSON.parse(localStorage.getItem(audioStorageKey) || "[]");
+let audioCurrentDay = 0, audioQuestions = [], audioQuestionIndex = 0, audioScore = 0;
+let audioWaiting = false, audioTimer = null, audioToken = 0;
+let morseAudioContext = null;
+const activeMorseOscillators = new Set();
+const AUDIO_DAY_COUNT = 11;
+const AUDIO_LESSONS = [{"name": "День 1", "title": "Первые буквы", "symbols": "АБВ"}, {"name": "День 2", "title": "Продолжаем алфавит", "symbols": "ГДЕ"}, {"name": "День 3", "title": "Ж, З и Ё", "symbols": "ЁЖЗ"}, {"name": "День 4", "title": "Новые сигналы", "symbols": "ИЙК"}, {"name": "День 5", "title": "Середина алфавита", "symbols": "ЛМН"}, {"name": "День 6", "title": "Следующая группа", "symbols": "ОПР"}, {"name": "День 7", "title": "Продолжаем", "symbols": "СТУФ"}, {"name": "День 8", "title": "Шипящие буквы", "symbols": "ХЦЧШЩ"}, {"name": "День 9", "title": "Особые буквы", "symbols": "ЪЫЬЭ"}, {"name": "День 10", "title": "Последние буквы", "symbols": "ЮЯ"}, {"name": "День 11", "title": "Итоговый экзамен на слух", "symbols": ""}];
+const AUDIO_WORDS = ["БАБА", "ДА", "АБА", "ВЕДА", "БЕДА", "ДЕД", "ЕДА", "ДЕВА", "ЖАЖДА", "ЗАЕЗД", "ЕЖЕ", "ГАЗ", "КИНО", "КИЖИ", "ЙОД", "ИДЕЯ", "КЕДЫ", "МАЛ", "МЕЛ", "ЛИМОН", "МИНА", "МАНЕЖ", "МИР", "РОМА", "ПАРА", "РОД", "ПАРОМ", "СТУЛ", "ФУРА", "ТРУД", "ФОРТ", "УТРО", "ЧАСЫ", "ЩУКА", "ШУМ", "ХОР", "ЧАЩА", "МЫШЬ", "ЭТАЖ", "СЪЕЗД", "ТЬМА", "СЫР", "ЮЛА", "ЯМА", "ЮРА", "ЯРКО", "МОРЗЕ"];
+const AUDIO_EXAM = ["ПРИВЕТ МИР", "АЗБУКА МОРЗЕ", "Я УЧУ АЗБУКУ МОРЗЕ", "ШИФР ЭТО ИНТЕРЕСНО", "ЮРА И ЯНА ЧИТАЮТ", "ЩУКА ПЛЫВЕТ В РЕКЕ", "СЪЕШЬ ЕЩЕ ЭТИХ ЩУК", "МЯГКИЙ ЗНАК Ь", "ТВЕРДЫЙ ЗНАК Ъ", "ЁЖ ИДЕТ В ЛЕС"];
+
+function selectMode(mode){
+  document.getElementById('modePicker').style.display='none';
+  document.getElementById('writtenArea').style.display=mode==='written'?'block':'none';
+  document.getElementById('audioArea').style.display=mode==='audio'?'block':'none';
+  if(mode==='audio'){renderAudioDays();showAudioPanel('audioMenu');}
+}
+function showModePicker(){
+  stopMorseAudio();
+  document.getElementById('writtenArea').style.display='none';
+  document.getElementById('audioArea').style.display='none';
+  document.getElementById('modePicker').style.display='block';
+}
+function showAudioPanel(id){['audioMenu','audioExercise'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';}
+function renderAudioDays(){
+  const box=document.getElementById('audioDays');box.innerHTML='';
+  AUDIO_LESSONS.forEach((lesson,i)=>{
+    const done=audioCompleted.includes(i),b=document.createElement('button');
+    b.className='audio-day'+(done?' done':'');
+    b.innerHTML='<strong>'+(lesson.name||('Урок '+(i+1)))+(done?' ✓':'')+'</strong><span>'+(lesson.title||'Распознавание сигналов')+'</span>';
+    b.onclick=()=>openAudioLesson(i);box.appendChild(b);
+  });
+  const count=audioCompleted.length;
+  document.getElementById('audioProgressText').textContent=count+' из '+AUDIO_DAY_COUNT;
+  document.getElementById('audioProgressBar').style.width=(count/AUDIO_DAY_COUNT*100)+'%';
+}
+function resetAudioExerciseUI(){
+  document.querySelector('#audioExercise .audio-box').innerHTML = `
+    <p id="audioCounter" class="muted">Задание 1</p>
+    <h3 id="audioPrompt" style="text-align:center;margin:15px 0">Прослушай сигнал</h3>
+    <button class="sound-play" id="audioPlayButton" onclick="replayAudioQuestion()">▶ Прослушать сигнал</button>
+      <button type="button" class="secondary" onclick="replayAudioQuestionSlow()">🐢 Медленно</button>
+    <div class="muted" id="audioHint" style="text-align:center;margin:12px 0">
+      <p>Подсказка: <b>.</b> — короткий сигнал, <b>—</b> — длинный сигнал.</p>
+      <button type="button" class="secondary" onclick="playHintSignal('.')">▶ Послушать точку (короткий)</button>
+      <button type="button" class="secondary" onclick="playHintSignal('-')">▶ Послушать тире (длинный)</button>
+    </div>
+    <input class="audio-answer" id="audioAnswer" autocomplete="off" placeholder="Введи услышанное" maxlength="100">
+    <button id="audioCheckButton" onclick="checkAudioAnswer()">Ответить</button>
+    <button class="secondary" onclick="skipAudioQuestion()">Пропустить</button>
+    <div id="audioFeedback" class="audio-feedback"></div>`;
+  document.querySelector('#audioExercise > button').textContent='← К урокам аудирования';
+}
+function openAudioLesson(day){
+  resetAudioExerciseUI();
+  audioCurrentDay=day;audioQuestions=[];audioQuestionIndex=0;audioScore=0;audioWaiting=false;
+  const exam=day===AUDIO_DAY_COUNT-1;
+  document.getElementById('audioTitle').textContent=exam?'Итоговый экзамен на слух':(AUDIO_LESSONS[day].name+' — '+AUDIO_LESSONS[day].title);
+  document.getElementById('audioDescription').textContent=exam?'Прослушай 10 сообщений и запиши услышанное.':'Прослушивай сигналы и вводи буквы или слова, которые услышишь. Кнопку воспроизведения можно нажимать повторно.';
+  const learned=AUDIO_LESSONS.slice(0,Math.min(day+1,AUDIO_LESSONS.length)).map(x=>x.symbols||'').join('');
+  const fresh=(AUDIO_LESSONS[day]&&AUDIO_LESSONS[day].symbols)||'';
+  if(exam){
+    AUDIO_EXAM.forEach(text=>audioQuestions.push({text,answer:text,kind:'message'}));
+  }else{
+    const distinct=[...new Set((fresh||learned).split('').filter(ch=>ch && ch!=='Ё'))];
+    shuffle(distinct.slice()).forEach(ch=>audioQuestions.push({text:ch,answer:ch,kind:'letter'}));
+    const review=[...new Set(learned.split('').filter(ch=>ch && ch!=='Ё' && !distinct.includes(ch)))];
+    shuffle(review).slice(0,Math.min(3,review.length)).forEach(ch=>audioQuestions.push({text:ch,answer:ch,kind:'letter'}));
+    const eligible=AUDIO_WORDS.filter(w=>w.split('').every(ch=>learned.includes(ch) || (ch==='Ё' && learned.includes('Е'))));
+    if(day>=1 && eligible.length){shuffle(eligible.slice()).slice(0,2).forEach(w=>audioQuestions.push({text:w,answer:w,kind:'word'}));}
+    const sentenceSet=window.audioSentenceTasks && window.audioSentenceTasks[day];
+    if(day>=7 && sentenceSet && sentenceSet.length){const s=sentenceSet[0];if(s.split('').every(ch=>ch===' ' || learned.includes(ch) || ch==='Ё'&&learned.includes('Е')))audioQuestions.push({text:s,answer:s,kind:'message'});}
+  }
+  audioQuestions=shuffle(audioQuestions);audioQuestionIndex=0;audioScore=0;
+  showAudioPanel('audioExercise');nextAudioQuestion();
+}
+function getAudioMorse(ch){return morse[ch] || morse[ch.toUpperCase()] || null;}
+function sleepAudio(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+function stopMorseAudio(){audioToken++;for(const osc of activeMorseOscillators){try{osc.stop();}catch(e){}}activeMorseOscillators.clear();}
+async function playTone(duration,token){
+  if(token!==audioToken)return;
+  if(!morseAudioContext)morseAudioContext=new (window.AudioContext||window.webkitAudioContext)();
+  if(morseAudioContext.state==='suspended')await morseAudioContext.resume();
+  if(token!==audioToken)return;
+  const osc=morseAudioContext.createOscillator(),gain=morseAudioContext.createGain();
+  osc.type='sine';osc.frequency.value=650;osc.connect(gain);gain.connect(morseAudioContext.destination);
+  const now=morseAudioContext.currentTime;
+  gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(0.22,now+0.008);
+  gain.gain.setValueAtTime(0.22,now+Math.max(0.015,duration-0.012));gain.gain.linearRampToValueAtTime(0,now+duration);
+  activeMorseOscillators.add(osc);
+  await new Promise(resolve=>{osc.onended=()=>{activeMorseOscillators.delete(osc);resolve();};osc.start(now);osc.stop(now+duration+0.01);});
+}
+async function playMorseSignal(code,token,speed=1){
+  for(let i=0;i<code.length;i++){
+    if(token!==audioToken)return;
+    await playTone((code[i]==='.'?0.12:0.36)*speed,token);
+    if(i<code.length-1)await sleepAudio(120*speed);
+  }
+}
+async function playMorseText(text,token,speed=1){
+  const words=text.toUpperCase().split(/\s+/).filter(Boolean);
+  for(let wi=0;wi<words.length;wi++){
+    const letters=words[wi].split('').filter(ch=>getAudioMorse(ch));
+    for(let li=0;li<letters.length;li++){
+      if(token!==audioToken)return;
+      await playMorseSignal(getAudioMorse(letters[li]),token,speed);
+      if(li<letters.length-1)await sleepAudio(500*speed); // Пауза между буквами — 0,5 секунды
+    }
+    if(wi<words.length-1)await sleepAudio(1000*speed); // Пауза между словами — 1 секунда
+  }
+}
+function playHintSignal(symbol){
+  stopMorseAudio();const token=audioToken;
+  playMorseSignal(symbol,token).catch(()=>{});
+}
+function replayAudioQuestion(){
+  const q=audioQuestions[audioQuestionIndex];if(!q)return;
+  stopMorseAudio();const token=audioToken;
+  playMorseText(q.text,token,1).catch(()=>{});
+}
+function replayAudioQuestionSlow(){
+  const q=audioQuestions[audioQuestionIndex];if(!q)return;
+  stopMorseAudio();const token=audioToken;
+  playMorseText(q.text,token,2).catch(()=>{});
+}
+function nextAudioQuestion(){
+  if(audioQuestionIndex>=audioQuestions.length){finishAudioQuiz();return;}
+  audioWaiting=false;const q=audioQuestions[audioQuestionIndex];
+  document.getElementById('audioCounter').textContent='Задание '+(audioQuestionIndex+1)+' из '+audioQuestions.length;
+  document.getElementById('audioPrompt').textContent=q.kind==='letter'?'Какая буква прозвучала?':q.kind==='word'?'Какое слово прозвучало?':'Запиши услышанное сообщение';
+  const input=document.getElementById('audioAnswer');input.value='';input.placeholder=q.kind==='letter'?'Одна буква':'Введи услышанное';
+  document.getElementById('audioFeedback').textContent='';document.getElementById('audioCheckButton').disabled=false;
+}
+function checkAudioAnswer(){
+  if(audioWaiting)return;const input=document.getElementById('audioAnswer'),value=input.value.trim().toUpperCase().replace(/Ё/g,'Е').replace(/\s+/g,' ');if(!value)return;
+  const q=audioQuestions[audioQuestionIndex],expected=q.answer.toUpperCase().replace(/Ё/g,'Е').replace(/\s+/g,' '),feedback=document.getElementById('audioFeedback');
+  if(value===expected){audioScore++;feedback.textContent='✓ Верно!';feedback.className='audio-feedback audio-good';audioWaiting=true;document.getElementById('audioCheckButton').disabled=true;audioTimer=setTimeout(()=>{audioTimer=null;audioQuestionIndex++;nextAudioQuestion();},650);}
+  else{feedback.textContent='✗ Не совсем. Прослушай ещё раз или пропусти.';feedback.className='audio-feedback audio-bad';}
+}
+function skipAudioQuestion(){if(audioWaiting)return;stopMorseAudio();audioQuestionIndex++;nextAudioQuestion();}
+function backAudioMenu(){if(audioTimer){clearTimeout(audioTimer);audioTimer=null;}stopMorseAudio();audioWaiting=false;renderAudioDays();showAudioPanel('audioMenu');}
+function finishAudioQuiz(){
+  stopMorseAudio();
+  if(!audioQuestions.length){
+    document.getElementById('audioTitle').textContent='Не удалось создать задания';
+    document.getElementById('audioDescription').textContent='В этом уроке не получилось подготовить вопросы. Вернись к списку уроков и открой его ещё раз.';
+    document.querySelector('#audioExercise .audio-box').innerHTML='<p class="audio-bad">Урок не засчитан. Задания не были созданы.</p>';
+    document.querySelector('#audioExercise > button').textContent='← К урокам аудирования';
+    return;
+  }
+  const required=Math.ceil(audioQuestions.length*0.8),passed=audioScore>=required;
+  document.getElementById('audioTitle').textContent=passed?'🎉 Урок пройден!':'Попробуй ещё раз';
+  document.getElementById('audioDescription').textContent='Результат: '+audioScore+' из '+audioQuestions.length+'. Для прохождения нужно не менее '+required+' правильных ответов.';
+  document.querySelector('#audioExercise .audio-box').innerHTML=passed?'<h3 class="audio-good">Отличная работа!</h3><p class="muted">Ты успешно прошёл аудирование. Теперь можешь выбрать любой другой урок.</p>':'<h3 class="audio-bad">Пока недостаточно баллов</h3><p class="muted">Повтори сигналы и попробуй ещё раз.</p>';
+  document.querySelector('#audioExercise > button').textContent='← К урокам аудирования';
+  if(passed&&!audioCompleted.includes(audioCurrentDay)){audioCompleted.push(audioCurrentDay);localStorage.setItem(audioStorageKey,JSON.stringify(audioCompleted));}
+  renderAudioDays();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('audioExercise').style.display==='block'&&document.getElementById('audioAnswer'))checkAudioAnswer();});
+
+window.audioSentenceTasks={"7": ["ХОРОШИЙ ЧАС"], "8": ["МЫ ЕДЕМ"], "9": ["ЮРА УЧИТ МОРЗЕ"]};
 function shuffle(array){return array.sort(()=>Math.random()-.5);}
 function encode(text){return text.toUpperCase().split(" ").map(word=>word.split("").map(ch=>morse[ch]).join(" ")).join(" / ");}
 function normalizeMorse(value){return value.trim().replace(/[·•]/g,".").replace(/[—–]/g,"-").replace(/\s*\/\s*/g," / ").replace(/\s+/g," ");}
@@ -377,5 +696,29 @@ function finishQuiz(){
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.getElementById("quiz").style.display==="block")checkAnswer();});
 renderDays();
 </script>
+
+<script>
+(()=>{
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const canvas=document.createElement('canvas');canvas.id='cursor-dust';canvas.setAttribute('aria-hidden','true');document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],last=0,raf=0;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+  resize();addEventListener('resize',resize,{passive:true});
+  addEventListener('pointermove',e=>{
+    document.body.style.setProperty('--pointer-x',e.clientX+'px');
+    document.body.style.setProperty('--pointer-y',e.clientY+'px');
+    const now=performance.now();if(now-last<34)return;last=now;
+    particles.push({x:e.clientX,y:e.clientY,r:1+Math.random()*.7,a:.14,life:1});
+    if(particles.length>34)particles.shift();
+    if(!raf)raf=requestAnimationFrame(draw);
+  },{passive:true});
+  function draw(){raf=0;ctx.clearRect(0,0,w,h);let alive=[];
+    for(const p of particles){p.life-=.025;p.a*=.965;p.r*=.994;if(p.life>0){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(119,218,255,'+(p.a*p.life)+')';ctx.fill();alive.push(p)}}
+    particles=alive;if(particles.length)raf=requestAnimationFrame(draw);
+  }
+})();
+</script>
+
 </body>
 </html>
