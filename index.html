@@ -1,9 +1,360 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MORSE ACADEMY</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101820;color:#e8edf2;font-family:Arial,sans-serif}header{text-align:center;padding:48px 18px;background:linear-gradient(135deg,#172733,#1c3c35);border-bottom:2px solid #d5a84c}h1{margin:0;color:#e5b94e;font-size:clamp(30px,5vw,46px)}header p{color:#bdc9c6;font-size:18px}main{max-width:1050px;margin:35px auto;padding:0 18px}.intro,.card{background:#192b38;border:1px solid #344b5c;border-radius:16px;padding:24px;margin-bottom:20px}.intro h2,.card h2{color:#e5b94e}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.card{display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#d5a84c;box-shadow:0 10px 25px #d5a84c22}.emoji{font-size:38px}.card p{color:#bdc9c6;line-height:1.6;flex:1}.meta{color:#e6c46c;font-size:14px;margin:8px 0 16px}a.button{display:inline-block;text-align:center;text-decoration:none;background:#d5a84c;color:#17212a;font-weight:bold;padding:13px 18px;border-radius:9px}a.button:hover{background:#f2ca70}footer{text-align:center;padding:25px;color:#8195a3}</style></head><body>
-<header><h1>📡 MORSE ACADEMY</h1><p>Школа азбуки Морзе · Учись в своём темпе</p></header>
-<main><section class="intro"><h2>Добро пожаловать!</h2><p>Выбери, что хочешь изучать. Все курсы открыты с самого начала: можно заниматься в любом порядке, возвращаться к урокам и проходить каждый курс независимо от остальных.</p></section>
-<section class="cards">
-<article class="card"><div class="emoji">🇬🇧</div><h2>Английская азбука</h2><p>Изучи буквы A–Z, научись читать слова и предложения на английском языке.</p><div class="meta">10 уроков + итоговый экзамен</div><a class="button" href="morse-course.html">Открыть курс →</a></article>
-<article class="card"><div class="emoji">🇷🇺</div><h2>Русская азбука</h2><p>Освой русские буквы от А до Я, включая особые сигналы для Ъ, Ы, Ь и других букв.</p><div class="meta">10 уроков + итоговый экзамен</div><a class="button" href="morse-course-ru.html">Открыть курс →</a></article>
-<article class="card"><div class="emoji">🔢</div><h2>Цифры</h2><p>Запомни сигналы для всех цифр от 0 до 9 и проверь свои знания.</p><div class="meta">1 урок + проверка знаний</div><a class="button" href="morse-numbers.html">Открыть курс →</a></article>
-</section></main><footer>MORSE ACADEMY · LEARN THE CODE</footer></body></html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORSE ACADEMY</title>
+
+<style>
+:root {
+    --bg: #071321;
+    --panel: rgba(15, 35, 55, 0.78);
+    --panel-hover: rgba(20, 52, 77, 0.92);
+    --cyan: #55d9ff;
+    --blue: #258fce;
+    --text: #e8f6ff;
+    --muted: #9bb8ca;
+    --border: rgba(93, 197, 244, 0.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(27, 119, 175, 0.23), transparent 60%),
+        radial-gradient(circle at 5% 80%, rgba(17, 91, 145, 0.12), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+}
+
+/* Сетка на фоне */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(91, 186, 230, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91, 186, 230, 0.035) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* Верхняя часть */
+header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 58px 20px 35px;
+}
+
+.logo {
+    display: inline-block;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #eafaff;
+    text-shadow: 0 0 25px rgba(67, 196, 255, 0.32);
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* Основное содержимое */
+main {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, calc(100% - 36px));
+    margin: 20px auto 70px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.intro h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin-bottom: 14px;
+    color: #eaf8ff;
+}
+
+.intro p {
+    max-width: 760px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* Карточки курсов */
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    padding: 27px 24px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Голубое свечение внутри карточки */
+.course-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -85px;
+    top: -90px;
+    border-radius: 50%;
+    background: rgba(58, 181, 240, 0.12);
+    filter: blur(35px);
+    transition: 0.35s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    background: var(--panel-hover);
+    border-color: rgba(85, 217, 255, 0.48);
+    box-shadow: 0 15px 40px rgba(0, 130, 200, 0.13);
+}
+
+.course-card:hover::before {
+    background: rgba(58, 195, 255, 0.24);
+    transform: scale(1.3);
+}
+
+.course-icon {
+    position: relative;
+    font-size: 37px;
+    margin-bottom: 20px;
+}
+
+.course-card h2 {
+    position: relative;
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #e9f8ff;
+}
+
+.course-card p {
+    position: relative;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.course-meta {
+    position: relative;
+    margin-top: 23px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Нижняя часть */
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 25px 15px 30px;
+    text-align: center;
+    color: #66869b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(100, 190, 230, 0.09);
+}
+
+/* След за курсором */
+.cursor-glow {
+    position: fixed;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(91, 218, 255, 0.7);
+    box-shadow: 0 0 13px 4px rgba(54, 185, 255, 0.2);
+    pointer-events: none;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    animation: fadeGlow 0.65s ease-out forwards;
+}
+
+@keyframes fadeGlow {
+    0% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.5);
+    }
+}
+
+/* Адаптация под телефоны */
+@media (max-width: 800px) {
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .course-card {
+        min-height: 220px;
+    }
+
+    header {
+        padding-top: 40px;
+    }
+}
+
+/* Устройства без мыши */
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
+}
+
+/* Уменьшение анимации по настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📡 MORSE <span>ACADEMY</span></div>
+    <div class="subtitle">Школа азбуки Морзе · Учись в своём темпе</div>
+</header>
+
+<main>
+    <section class="intro">
+        <h1>Добро пожаловать!</h1>
+        <p>
+            Выбери, что хочешь изучать. Все курсы открыты с самого начала:
+            можно заниматься в любом порядке, возвращаться к урокам
+            и проходить каждый курс независимо от остальных.
+        </p>
+    </section>
+
+    <section class="courses">
+
+        <a href="morse-course.html" class="course-card">
+            <div class="course-icon">🇬🇧</div>
+            <h2>Английская азбука</h2>
+            <p>
+                Изучи буквы A–Z, научись читать слова и предложения
+                на английском языке.
+            </p>
+            <div class="course-meta">10 уроков + итоговый экзамен</div>
+        </a>
+
+        <a href="morse-course-ru.html" class="course-card">
+            <div class="course-icon">🇷🇺</div>
+            <h2>Русская азбука</h2>
+            <p>
+                Освой русские буквы от А до Я, включая особые сигналы
+                для Ъ, Ы, Ь и других букв.
+            </p>
+            <div class="course-meta">10 уроков + итоговый экзамен</div>
+        </a>
+
+        <a href="morse-numbers.html" class="course-card">
+            <div class="course-icon">🔢</div>
+            <h2>Цифры</h2>
+            <p>
+                Запомни сигналы для всех цифр от 0 до 9
+                и проверь свои знания.
+            </p>
+            <div class="course-meta">1 урок + проверка знаний</div>
+        </a>
+
+    </section>
+</main>
+
+<footer>
+    MORSE ACADEMY · LEARN THE CODE
+</footer>
+
+<script>
+/* Ненавязчивый след за курсором */
+const canUseCursor =
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (canUseCursor) {
+    let lastTrailTime = 0;
+
+    document.addEventListener("mousemove", (event) => {
+        const now = Date.now();
+
+        // Не создаём слишком много частиц
+        if (now - lastTrailTime < 45) return;
+        lastTrailTime = now;
+
+        const particle = document.createElement("div");
+        particle.className = "cursor-glow";
+
+        particle.style.left = event.clientX + "px";
+        particle.style.top = event.clientY + "px";
+
+        document.body.appendChild(particle);
+
+        particle.addEventListener("animationend", () => {
+            particle.remove();
+        });
+    });
+}
+</script>
+
+</body>
+</html>
